@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GCSE AQA Chemistry – Grade 7-9 Push</title>
+<style>
+:root{--pri:#0d1b2a;--sec:#e8f0fb;--acc:#7b2ff7;--bdr:#cdd8e8;--ok:#2e7d32;--no:#c62828;--sep:#ff6f00;--comb:#1565c0;--ht:#6a1b9a;--both:#1b5e20}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Arial,sans-serif;background:#f0f2f5;color:#1a1a2e;font-size:15px}
+header{background:linear-gradient(135deg,#0d1b2a 0%,#1b3a5c 50%,#7b2ff7 100%);color:#fff;padding:28px 24px 20px;text-align:center}
+header h1{font-size:1.6rem;margin-bottom:6px;letter-spacing:-.5px}
+header p{font-size:.9rem;opacity:.85}
+.badges{display:flex;gap:10px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+.badge{padding:4px 14px;border-radius:20px;font-size:.78rem;font-weight:700}
+.badge-comb{background:#bbdefb;color:#0d47a1}
+.badge-sep{background:#ffe0b2;color:#e65100}
+.badge-ht{background:#e1bee7;color:#4a148c}
+.badge-both{background:#c8e6c9;color:#1b5e20}
+nav{background:#fff;border-bottom:2px solid var(--bdr);padding:10px 12px;display:flex;gap:6px;flex-wrap:wrap;justify-content:center;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+nav button{padding:6px 12px;border:2px solid var(--bdr);border-radius:20px;background:#f8f9fb;cursor:pointer;font-size:.74rem;font-weight:700;color:var(--pri);transition:all .2s}
+nav button:hover,nav button.active{background:var(--pri);color:#fff;border-color:var(--pri)}
+nav button.sep-btn{border-color:#ffe0b2}
+nav button.sep-btn.active,nav button.sep-btn:hover{background:var(--sep);border-color:var(--sep)}
+main{max-width:880px;margin:0 auto;padding:22px 16px 60px}
+.section{display:none}.section.active{display:block}
+.wk-hdr{color:#fff;border-radius:10px 10px 0 0;padding:16px 20px;margin-top:8px}
+.wk-hdr h2{font-size:1.12rem}.wk-hdr p{font-size:.82rem;opacity:.85;margin-top:3px}
+.wk-body{background:#fff;border-radius:0 0 10px 10px;padding:20px;box-shadow:0 3px 10px rgba(0,0,0,.08);margin-bottom:28px}
+.tag{display:inline-block;padding:2px 10px;border-radius:12px;font-size:.71rem;font-weight:700;margin-left:5px;vertical-align:middle}
+.tag-sep{background:#fff3e0;color:var(--sep)}.tag-comb{background:#e3f2fd;color:var(--comb)}.tag-ht{background:#f3e5f5;color:var(--ht)}.tag-both{background:#e8f5e9;color:var(--both)}
+h3{font-size:.96rem;color:var(--pri);margin:16px 0 9px;border-bottom:2px solid var(--sec);padding-bottom:4px}
+.info{background:var(--sec);border-left:4px solid var(--pri);border-radius:6px;padding:11px 15px;margin:10px 0;font-size:.84rem;line-height:1.65}
+.formula{background:#fff8e1;border-left:4px solid #f9a825;border-radius:6px;padding:11px 15px;margin:10px 0;font-size:.86rem;font-weight:600;color:#4a3500}
+.warn{background:#fff3e0;border-left:4px solid #e65100;border-radius:6px;padding:10px 14px;margin:10px 0;font-size:.82rem;color:#4e2900}
+.examiner{background:#fce4ec;border-left:4px solid #c62828;border-radius:6px;padding:11px 15px;margin:10px 0;font-size:.83rem;line-height:1.6;color:#4a0000}
+.examiner strong{color:#c62828}
+.worked{background:#f1f8e9;border-left:4px solid #558b2f;border-radius:6px;padding:12px 16px;margin:10px 0;font-size:.84rem;line-height:1.7}
+.worked strong{color:#33691e}.worked .step{color:#1b5e20;font-weight:600}
+.grade-tip{background:#ede7f6;border-left:4px solid var(--acc);border-radius:6px;padding:11px 15px;margin:10px 0;font-size:.83rem;line-height:1.6}
+.grade-tip strong{color:var(--acc)}
+.ft-table{width:100%;border-collapse:collapse;margin:9px 0;font-size:.82rem}
+.ft-table th{background:#e8f0fb;color:var(--pri);padding:8px 9px;text-align:left;border:1px solid var(--bdr)}
+.ft-table td{border:1px solid var(--bdr);padding:6px 8px}
+.ft-table input{width:100%;border:none;outline:none;background:#fafafe;font-size:.82rem;padding:2px 3px;border-radius:3px;border-bottom:2px solid #90caf9}
+.ft-table input.ok{border-bottom-color:var(--ok);background:#e8f5e9}
+.ft-table input.no{border-bottom-color:var(--no);background:#ffebee}
+.mcq-opt{display:flex;align-items:center;gap:10px;padding:8px 13px;border:2px solid var(--bdr);border-radius:8px;margin:5px 0;cursor:pointer;font-size:.86rem;transition:all .2s;background:#fafbfc}
+.mcq-opt:hover{border-color:var(--pri);background:var(--sec)}
+.mcq-opt.ok{border-color:var(--ok);background:#e8f5e9;color:var(--ok);font-weight:600}
+.mcq-opt.no{border-color:var(--no);background:#ffebee;color:var(--no)}
+.dot{width:16px;height:16px;border-radius:50%;border:2px solid var(--bdr);flex-shrink:0}
+.mcq-opt.ok .dot{background:var(--ok);border-color:var(--ok)}
+.mcq-opt.no .dot{background:var(--no);border-color:var(--no)}
+.abox{width:100%;min-height:56px;border:2px solid var(--bdr);border-radius:8px;padding:9px;font-size:.86rem;font-family:inherit;resize:vertical}
+.abox:focus{outline:none;border-color:var(--acc)}
+.rev-btn{background:var(--pri);color:#fff;border:none;border-radius:6px;padding:7px 16px;cursor:pointer;font-size:.85rem;font-weight:600;margin-top:7px;transition:background .2s}
+.rev-btn:hover{background:#274f7a}
+.ms{background:#e8f5e9;border-left:4px solid var(--ok);border-radius:6px;padding:11px 15px;margin-top:9px;font-size:.84rem;display:none;line-height:1.6}
+.ms.show{display:block}.ms strong{color:var(--ok)}
+.fc-area{display:flex;flex-wrap:wrap;gap:12px;margin:10px 0}
+.fc{width:174px;height:105px;perspective:600px;cursor:pointer}
+.fc-in{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform .5s}
+.fc.flip .fc-in{transform:rotateY(180deg)}
+.fc-f,.fc-b{position:absolute;width:100%;height:100%;backface-visibility:hidden;border-radius:10px;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px;font-size:.78rem;font-weight:600;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+.fc-f{background:linear-gradient(135deg,#0d1b2a,#7b2ff7);color:#fff}
+.fc-b{background:#e8f5e9;color:#1b5e20;transform:rotateY(180deg)}
+.fc-hint{font-size:.73rem;color:#888;margin-bottom:8px}
+.chk{background:var(--ok);color:#fff;border:none;border-radius:6px;padding:8px 18px;cursor:pointer;font-size:.86rem;font-weight:700;margin-top:10px;transition:background .2s}
+.chk:hover{background:#1b5e20}
+.score{display:inline-block;margin-left:13px;font-weight:700;font-size:.92rem}
+.mk{float:right;background:#e0e0e0;border-radius:10px;padding:2px 9px;font-size:.75rem;font-weight:700;color:#333}
+.qn{font-size:.86rem;font-weight:600;margin:13px 0 6px}
+.tt-intro{background:linear-gradient(135deg,#ede7f6,#e8f0fb);border-left:4px solid var(--acc);padding:14px 18px;border-radius:6px;margin-bottom:18px;font-size:.9rem;line-height:1.6}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.07)}
+th{background:var(--pri);color:#fff;padding:10px 12px;text-align:left;font-size:.82rem}
+td{padding:9px 12px;border-bottom:1px solid var(--bdr);font-size:.83rem;vertical-align:top}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:var(--sec)}
+.impact{display:inline-block;background:#7b2ff7;color:#fff;padding:1px 8px;border-radius:8px;font-size:.68rem;font-weight:700}
+.tips-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:14px}
+.tip-card{background:#fff;border-radius:10px;padding:14px;box-shadow:0 2px 8px rgba(0,0,0,.07);border-top:4px solid}
+.tip-card h4{font-size:.9rem;margin-bottom:5px}.tip-card p{font-size:.8rem;color:#444;line-height:1.5}
+@media(max-width:600px){header h1{font-size:1.2rem}.fc{width:140px;height:88px}.ft-table{font-size:.73rem}nav button{font-size:.68rem;padding:5px 9px}}
+</style>
+</head>
+<body>
+<header>
+<h1>🎯 GCSE AQA Chemistry – Grade 7/8/9 Push Pack</h1>
+<p>Combined Science: Trilogy (8464) &amp; Separate Chemistry (8462) | Higher Tier Only</p>
+<div class="badges">
+<span class="badge badge-both">Both Courses</span>
+<span class="badge badge-comb">Combined Only</span>
+<span class="badge badge-sep">Separate Only</span>
+<span class="badge badge-ht">HT Content</span>
+</div>
+</header>
+<nav id="topnav">
+<button class="active" onclick="show('home',this)">🏠 Overview</button>
+<button onclick="show('tips',this)">💡 Strategy</button>
+<button onclick="show('t1',this)">📐 Quantitative</button>
+<button onclick="show('t2',this)">⚡ Energy</button>
+<button onclick="show('t3',this)">🔬 Rates &amp; Eq.</button>
+<button onclick="show('t4',this)">🧪 Acids &amp; Titrations</button>
+<button onclick="show('t5',this)">⚗️ Electrolysis</button>
+<button onclick="show('t6',this)">🔗 Bonding</button>
+<button class="sep-btn" onclick="show('t7',this)">🛢️ Organic (Sep)</button>
+<button onclick="show('t8',this)">🔍 Analysis</button>
+<button onclick="show('t9',this)">📝 6-Mark Qs</button>
+</nav>
+<main>
+
+<!-- HOME -->
+<div class="section active" id="home">
+<div class="tt-intro">
+<strong>🎯 This pack targets the content that separates grade 6 from grade 7, 8 and 9.</strong><br><br>
+Based on analysis of AQA Higher Tier papers (2018–2025), the topics below are ranked by <strong>exam impact</strong> — how many marks they typically carry and how often students at the grade 6/7 boundary lose marks. Every section is labelled for Combined (8464) and/or Separate (8462) students. Examiner report insights are highlighted with red boxes throughout.
+</div>
+<table>
+<tr><th>Priority</th><th>Topic Area</th><th>Why It's High Impact (from Examiner Reports)</th><th>Course</th></tr>
+<tr><td><span class="impact">1</span></td><td>Quantitative Chemistry (Moles, Reacting Masses, Limiting Reactants)</td><td>15–20+ marks across both papers. Multi-step calculations appear every year. Examiners report students fail to show working and lose method marks.</td><td><span class="tag tag-both">Both</span></td></tr>
+<tr><td><span class="impact">2</span></td><td>Titrations &amp; Concentration</td><td>6–10 marks on Paper 1. Combined: conc in g/dm³ only. Separate: + mol/dm³ + titration calcs. Unit conversion errors (cm³ to dm³) flagged every year.</td><td><span class="tag tag-both">Both</span> <span class="tag tag-sep">Sep extras</span></td></tr>
+<tr><td><span class="impact">3</span></td><td>Energy Changes &amp; Bond Energies</td><td>Bond energy calc appears almost every Paper 1 (3–4 marks). Students confuse breaking/making bonds. Separate: + chemical cells &amp; fuel cells.</td><td><span class="tag tag-both">Both</span> <span class="tag tag-sep">Sep extras</span></td></tr>
+<tr><td><span class="impact">4</span></td><td>Rates, Tangents &amp; Equilibrium</td><td>Tangent method (HT) tested every Paper 2. Haber process 6-mark Q: examiners report ~40% stuck at Level 1 because students discuss rate OR yield — not both.</td><td><span class="tag tag-both">Both</span></td></tr>
+<tr><td><span class="impact">5</span></td><td>Electrolysis &amp; Half Equations</td><td>Half equations: examiners report electrons often missing or on the wrong side. Only 10% of students got full marks on extraction Qs in 2022.</td><td><span class="tag tag-both">Both</span></td></tr>
+<tr><td><span class="impact">6</span></td><td>Bonding &amp; Structure (6-mark Qs)</td><td>Most common 6-mark topic. Examiners: students say "weak bonds" instead of "weak intermolecular forces" and confuse atoms/molecules/ions.</td><td><span class="tag tag-both">Both</span></td></tr>
+<tr><td><span class="impact">7</span></td><td>Organic: Alcohols, Carboxylic Acids, Esters, Polymers</td><td>Separate students gain 10–15 marks from content Combined students don't see. Functional groups, naming, reactions of each homologous series.</td><td><span class="tag tag-sep">Separate</span></td></tr>
+<tr><td><span class="impact">8</span></td><td>Chemical Analysis &amp; Ion Tests</td><td>Examiners: only ~33% got full marks on ion tests (2022). Students used wrong tests. Separate: + flame emission spectroscopy advantages.</td><td><span class="tag tag-both">Both</span> <span class="tag tag-sep">Sep extras</span></td></tr>
+<tr><td><span class="impact">9</span></td><td>Atom Economy &amp; % Yield</td><td>Separate only. Reliable calculation marks. Students make arithmetic errors or don't follow multi-step processes through.</td><td><span class="tag tag-sep">Separate</span></td></tr>
+</table>
+</div>
+
+<!-- TIPS -->
+<div class="section" id="tips">
+<div class="wk-hdr" style="background:linear-gradient(135deg,#0d1b2a,#7b2ff7)"><h2>💡 Grade 7-9 Revision Strategy</h2><p>At this level it's about precision, exam technique, and never dropping avoidable marks.</p></div>
+<div class="wk-body">
+<div class="tips-grid">
+<div class="tip-card" style="border-color:#7b2ff7"><h4>🎯 Precision Language</h4><p>Grade 7+ answers use <em>exact</em> AQA mark scheme phrasing. "Weak intermolecular forces" not "weak bonds". "Activation energy" not "enough energy". "Ions free to move" not "ions can flow".</p></div>
+<div class="tip-card" style="border-color:#e65100"><h4>📐 Show ALL Working</h4><p>Examiners (2023): "Students attempted complex calculations without showing intermediate steps — this cost them method marks." Write the formula, substitute, then calculate. Every time.</p></div>
+<div class="tip-card" style="border-color:#2e7d32"><h4>📝 6-Mark Structure</h4><p>AQA uses levels of response. They want: correct science + logical order + correct terminology. Write in short paragraphs. Examiners (2022): "Responses often missed reasoning chains."</p></div>
+<div class="tip-card" style="border-color:#1565c0"><h4>⚠️ Command Words</h4><p>"Explain" = give a reason/mechanism. "Describe" = say what happens. "Compare" = similarities AND differences. "Evaluate" = pros + cons + a concluding judgement.</p></div>
+</div>
+
+<div style="margin-top:22px"></div>
+<div class="wk-hdr" style="background:#2e7d32;border-radius:10px 10px 0 0"><h2>📣 Mr Hussain's Recommended Revision Strategy</h2><p>Follow this system consistently and you WILL see improvement.</p></div>
+<div class="wk-body" style="border-radius:0 0 10px 10px;border-top:none">
+<h3>📝 Step 1 – Build Your Summary Sheets</h3>
+<div class="info">For each topic, summarise the key content onto a <strong>double-sided sheet of paper</strong> using:<br><br>🔗 <a href="https://mrhussain-chem.github.io/Y11-COMB-Mock-Revision/" target="_blank" style="color:var(--pri);font-weight:700">mrhussain-chem.github.io/Y11-COMB-Mock-Revision/</a><br><br>Test your sheet against the <strong>homework booklet</strong> questions. If you get answers wrong, <strong>amend the sheet</strong> using the correct mark scheme language.</div>
+<h3>🧠 Step 2 – Active Learning Cycle</h3>
+<div class="info"><strong>Read and write</strong> the information out loud <strong>3 times</strong>, then write it <strong>from memory 3 times</strong>. Check and correct gaps each time.</div>
+<h3>🃏 Step 3 – Flashcards for Definitions</h3>
+<div class="info">Definitions go on <strong>flashcards</strong> (not the summary sheet). Use them <strong>daily</strong> until correct <strong>word for word 3–4 days in a row</strong>. Then revisit after <strong>1–2 weeks</strong>.</div>
+<h3>📖 Step 4 – Redo Lesson Questions</h3>
+<div class="info">Practice questions from lessons <strong>as often as you can</strong>. If parts don't make sense: 📧 Email Mr Hussain &nbsp;|&nbsp; 🙋 Ask in lessons &nbsp;|&nbsp; 📚 Tuesday afterschool sessions</div>
+<h3>⏱️ Time Commitment</h3>
+<div class="warn"><strong>Minimum: 1 hour per week on chemistry.</strong> Match every lesson hour with 1 hour at home. Do it <strong>the same day</strong> as your lesson for maximum retention.</div>
+<h3>🎯 Where Do I Start?</h3>
+<div class="info" style="background:#fff3e0;border-left-color:#e65100;">Look through <strong>previous assessments from Year 9 to now</strong> — your weakest areas are your priorities.<br><br>🔗 <a href="https://www.proprofs.com/quiz-school/story.php?title=gcse-chemistry-test-higher-tier-grade-8-9" target="_blank" style="color:#e65100;font-weight:700">GCSE Chemistry Diagnostic Quiz</a> — complete it, then note your weak areas.</div>
+</div>
+</div>
+</div>
+
+<!-- T1: QUANTITATIVE -->
+<div class="section" id="t1">
+<div class="wk-hdr" style="background:#b71c1c"><h2>📐 Quantitative Chemistry – The #1 Grade Differentiator</h2><p>Paper 1 | Topic 3 (8462) / 4.3 | Moles, reacting masses, limiting reactants, concentration</p></div>
+<div class="wk-body">
+<div class="grade-tip"><strong>🎯 Why this matters:</strong> Quantitative chemistry questions carry 15–20+ marks across both papers. Students who master multi-step mole calculations reliably gain a full grade higher. Every year, the hardest calculation on Paper 1 is a reacting masses question.</div>
+
+<div class="examiner"><strong>🔴 Examiner Report Insight (2022–2024):</strong> "Students attempted complex mole or energy calculations without showing intermediate steps. This cost them method marks when their final answers were incorrect." Also: forgetting to convert cm³ to dm³ (÷1000) is the single most common arithmetic error in concentration calculations. Always check units BEFORE substituting into formulae.</div>
+
+<div class="formula">
+<strong>Core formulae — ALL must be memorised:</strong><br><br>
+<strong>Both courses (8464 + 8462):</strong><br>
+Moles = mass (g) ÷ Mr &nbsp;|&nbsp; Mass = moles × Mr<br>
+Concentration (g/dm³) = mass of solute (g) ÷ volume of solution (dm³)<br><br>
+<strong>Separate Chemistry (8462) only:</strong><br>
+Concentration (mol/dm³) = moles of solute ÷ volume of solution (dm³)<br>
+Number of moles = concentration (mol/dm³) × volume (dm³)<br>
+Volume of gas at RTP (dm³) = moles × 24<br>
+% Yield = (actual yield ÷ theoretical yield) × 100<br>
+Atom economy = (Mr of desired product ÷ sum of Mr of ALL products) × 100
+</div>
+<div class="info" style="font-size:.8rem"><strong>Ar values (given on periodic table but memorise the common ones):</strong> H=1 | C=12 | N=14 | O=16 | Na=23 | Mg=24 | Al=27 | S=32 | Cl=35.5 | K=39 | Ca=40 | Fe=56 | Cu=64 | Zn=65</div>
+
+<h3>✏️ Worked Example 1 – Reacting Masses (Multi-step) <span class="tag tag-both">Both</span></h3>
+<div class="worked">
+<strong>Q:</strong> Calculate the mass of carbon dioxide produced when 25 g of calcium carbonate reacts with excess hydrochloric acid.<br>CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂<br><br>
+<span class="step">Step 1 – Mr of known:</span> Mr of CaCO₃ = 40 + 12 + (3 × 16) = 100<br>
+<span class="step">Step 2 – Moles of known:</span> Moles of CaCO₃ = 25 ÷ 100 = <strong>0.25 mol</strong><br>
+<span class="step">Step 3 – Use ratio:</span> From equation: 1 mol CaCO₃ produces 1 mol CO₂, so moles of CO₂ = 0.25 mol<br>
+<span class="step">Step 4 – Mr of unknown:</span> Mr of CO₂ = 12 + (2 × 16) = 44<br>
+<span class="step">Step 5 – Mass of unknown:</span> Mass = 0.25 × 44 = <strong>11 g</strong>
+</div>
+
+<h3>✏️ Worked Example 2 – Limiting Reactant <span class="tag tag-both">Both</span></h3>
+<div class="worked">
+<strong>Q:</strong> 4.8 g of magnesium reacts with 20 g of copper sulfate (CuSO₄). Mg + CuSO₄ → MgSO₄ + Cu. Determine the limiting reactant.<br><br>
+<span class="step">Step 1:</span> Moles of Mg = 4.8 ÷ 24 = 0.2 mol<br>
+<span class="step">Step 2:</span> Mr of CuSO₄ = 64 + 32 + (4 × 16) = 160. Moles of CuSO₄ = 20 ÷ 160 = 0.125 mol<br>
+<span class="step">Step 3:</span> Ratio from equation is 1:1. We have 0.2 mol Mg but only 0.125 mol CuSO₄<br>
+<span class="step">Step 4:</span> CuSO₄ is the <strong>limiting reactant</strong> — it will be completely used up first. Excess Mg remains unreacted.
+</div>
+<div class="examiner"><strong>🔴 Common mistake:</strong> AQA uses the term "limiting reactant" (not "limiting reagent" — though both are accepted). The limiting reactant is the one that is NOT in excess and determines the maximum amount of product formed.</div>
+
+<h3>✏️ Worked Example 3 – Concentration in mol/dm³ <span class="tag tag-sep">Separate (8462)</span></h3>
+<div class="worked">
+<strong>Q:</strong> 5.85 g of NaCl is dissolved in water to make 500 cm³ of solution. Calculate the concentration in mol/dm³.<br><br>
+<span class="step">Step 1:</span> Mr of NaCl = 23 + 35.5 = 58.5. Moles = 5.85 ÷ 58.5 = 0.1 mol<br>
+<span class="step">Step 2:</span> Convert volume: 500 cm³ ÷ 1000 = <strong>0.5 dm³</strong><br>
+<span class="step">Step 3:</span> Concentration = 0.1 ÷ 0.5 = <strong>0.2 mol/dm³</strong>
+</div>
+
+<h3>✏️ Worked Example 4 – Atom Economy <span class="tag tag-sep">Separate (8462)</span></h3>
+<div class="worked">
+<strong>Q:</strong> Hydrogen is produced by reacting zinc with sulfuric acid: Zn + H₂SO₄ → ZnSO₄ + H₂. Calculate the atom economy for hydrogen production.<br><br>
+<span class="step">Step 1:</span> Mr of desired product (H₂) = 2<br>
+<span class="step">Step 2:</span> Sum of Mr of ALL products = Mr(ZnSO₄) + Mr(H₂) = (65 + 32 + 64) + 2 = 161 + 2 = 163<br>
+<span class="step">Step 3:</span> Atom economy = (2 ÷ 163) × 100 = <strong>1.2%</strong><br>
+<em>Very low — most atoms end up in the by-product (zinc sulfate), not the desired product.</em>
+</div>
+<div class="examiner"><strong>🔴 Examiner Report Insight:</strong> "In atom economy and percentage yield calculations, students made early arithmetic errors or failed to follow through multi-step processes." Common error: using Mr of reactants instead of Mr of ALL products in the atom economy formula.</div>
+
+<h3>📝 Exam-style Questions – Increasing Difficulty</h3>
+
+<p class="qn"><span class="mk">(3 marks)</span>(a) Calculate the mass of iron produced when 480 g of iron(III) oxide is reduced by excess carbon monoxide. Fe₂O₃ + 3CO → 2Fe + 3CO₂ <span class="tag tag-both">Both</span></p>
+<textarea class="abox" id="q1a" placeholder="Show all working — formula, substitution, answer with units..."></textarea>
+<button class="rev-btn" onclick="tog('ms1a')">Show Mark Scheme</button>
+<div class="ms" id="ms1a"><strong>✅</strong> Mr of Fe₂O₃ = (2 × 56) + (3 × 16) = 112 + 48 = 160 ✓<br>Moles of Fe₂O₃ = 480 ÷ 160 = 3 mol<br>From equation: 1 mol Fe₂O₃ → 2 mol Fe, so moles of Fe = 3 × 2 = 6 mol ✓<br>Mass of Fe = 6 × 56 = <strong>336 g</strong> ✓</div>
+
+<p class="qn"><span class="mk">(3 marks)</span>(b) 6 g of magnesium reacts with excess dilute hydrochloric acid. Mg + 2HCl → MgCl₂ + H₂. Calculate the volume of hydrogen gas produced at room temperature and pressure (RTP). [1 mole of any gas occupies 24 dm³ at RTP] <span class="tag tag-sep">Separate (8462)</span></p>
+<textarea class="abox" id="q1b" placeholder="Show all working..."></textarea>
+<button class="rev-btn" onclick="tog('ms1b')">Show Mark Scheme</button>
+<div class="ms" id="ms1b"><strong>✅</strong> Moles of Mg = 6 ÷ 24 = 0.25 mol ✓<br>From equation: 1 mol Mg → 1 mol H₂, so moles of H₂ = 0.25 mol ✓<br>Volume = 0.25 × 24 = <strong>6 dm³</strong> ✓</div>
+
+<p class="qn"><span class="mk">(4 marks)</span>(c) In an experiment, 10 g of calcium carbonate was reacted with excess HCl. CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂. The theoretical yield of CaCl₂ is 11.1 g. The student obtained 8.88 g. Calculate the percentage yield and suggest one reason it is less than 100%. <span class="tag tag-sep">Separate (8462)</span></p>
+<textarea class="abox" id="q1c" style="min-height:70px" placeholder="Calculation + reason..."></textarea>
+<button class="rev-btn" onclick="tog('ms1c')">Show Mark Scheme</button>
+<div class="ms" id="ms1c"><strong>✅</strong> % yield = (actual yield ÷ theoretical yield) × 100 ✓<br>= (8.88 ÷ 11.1) × 100 = <strong>80%</strong> ✓<br>Reason (any one): some product was lost during filtration or transfer between containers ✓ | the reaction may not have gone to completion ✓ | some product was left behind on the apparatus/in solution ✓<br><span style="color:#c62828">⚠️ AQA will NOT accept "human error" — this is too vague. You must state a specific source of loss.</span></div>
+
+<p class="qn"><span class="mk">(4 marks)</span>(d) A student has 25.0 cm³ of sodium hydroxide solution with a concentration of 0.50 mol/dm³. They add excess hydrochloric acid. NaOH + HCl → NaCl + H₂O. Calculate the mass of sodium chloride produced. <span class="tag tag-sep">Separate (8462)</span></p>
+<textarea class="abox" id="q1d" style="min-height:75px" placeholder="Show all working — convert volume first!"></textarea>
+<button class="rev-btn" onclick="tog('ms1d')">Show Mark Scheme</button>
+<div class="ms" id="ms1d"><strong>✅</strong> Volume = 25.0 cm³ = 25.0 ÷ 1000 = 0.025 dm³ ✓<br>Moles of NaOH = concentration × volume = 0.50 × 0.025 = 0.0125 mol ✓<br>From equation: 1 mol NaOH → 1 mol NaCl, so moles of NaCl = 0.0125 mol<br>Mr of NaCl = 23 + 35.5 = 58.5<br>Mass = 0.0125 × 58.5 = <strong>0.731 g</strong> (accept 0.73 g) ✓✓<br><span style="color:#c62828">⚠️ The most common error here is forgetting to divide cm³ by 1000 to convert to dm³.</span></div>
+
+<p class="qn"><span class="mk">(3 marks)</span>(e) 3.2 g of methane (CH₄) is available, along with only 5.0 g of oxygen. CH₄ + 2O₂ → CO₂ + 2H₂O. Determine which reactant is limiting, and calculate the mass of water produced. <span class="tag tag-both">Both</span></p>
+<textarea class="abox" id="q1e" style="min-height:75px" placeholder="Show all working..."></textarea>
+<button class="rev-btn" onclick="tog('ms1e')">Show Mark Scheme</button>
+<div class="ms" id="ms1e"><strong>✅</strong> Moles of CH₄ = 3.2 ÷ 16 = 0.2 mol. Moles of O₂ = 5.0 ÷ 32 = 0.15625 mol<br>From equation: 1 mol CH₄ requires 2 mol O₂, so 0.2 mol CH₄ needs 0.4 mol O₂ — but only 0.15625 mol O₂ is available<br><strong>O₂ is the limiting reactant</strong> ✓<br>From equation: 2 mol O₂ → 2 mol H₂O, so moles of H₂O = 0.15625 mol ✓<br>Mass of H₂O = 0.15625 × 18 = <strong>2.8 g</strong> ✓</div>
+</div>
+</div>
+
+<!-- T2: ENERGY -->
+<div class="section" id="t2">
+<div class="wk-hdr" style="background:#e65100"><h2>⚡ Energy Changes &amp; Bond Energy Calculations</h2><p>Paper 1 | Topic 5 (8462) / 4.5 | <span class="tag tag-both">Both</span> <span class="tag tag-sep">Sep: cells &amp; fuel cells (4.5.2)</span></p></div>
+<div class="wk-body">
+<div class="grade-tip"><strong>🎯 Exam impact:</strong> Bond energy calculations appear on almost every Paper 1 Higher (typically 3–4 marks). Getting the sign convention correct (endo vs exo) is where grade 6 students lose marks and grade 8 students don't.</div>
+
+<div class="formula">
+<strong>Overall energy change = total energy to break bonds in reactants − total energy released making bonds in products</strong><br><br>
+If answer is <strong>negative</strong> → <strong>exothermic</strong> (more energy released making bonds than needed to break bonds)<br>
+If answer is <strong>positive</strong> → <strong>endothermic</strong> (more energy needed to break bonds than is released making bonds)
+</div>
+
+<div class="examiner"><strong>🔴 Examiner Report Insight (2022–2023):</strong> The most common error is confusing which process requires energy and which releases it. <strong>Breaking bonds ALWAYS requires energy (endothermic process). Forming bonds ALWAYS releases energy (exothermic process).</strong> This is true regardless of whether the overall reaction is exo or endothermic. Students also frequently miscounted bonds in the molecules — always draw out the structural formula and count systematically.</div>
+
+<h3>✏️ Worked Example – Bond Energy Calculation <span class="tag tag-both">Both</span></h3>
+<div class="worked">
+<strong>Q:</strong> Calculate the energy change for: H₂ + Cl₂ → 2HCl<br>
+Bond energies: H–H = 436 kJ/mol, Cl–Cl = 242 kJ/mol, H–Cl = 431 kJ/mol<br><br>
+<span class="step">Step 1 (energy to break ALL bonds in reactants):</span> 1 × H–H + 1 × Cl–Cl = 436 + 242 = <strong>+678 kJ</strong><br>
+<span class="step">Step 2 (energy released making ALL bonds in products):</span> 2 × H–Cl = 2 × 431 = <strong>−862 kJ</strong><br>
+<span class="step">Step 3 (overall):</span> Energy change = 678 − 862 = <strong>−184 kJ/mol</strong><br>
+<span class="step">Conclusion:</span> Negative → <strong>exothermic</strong>. More energy is released forming new bonds than is required to break the original bonds.
+</div>
+
+<h3>📝 Exam-style Questions</h3>
+<p class="qn"><span class="mk">(4 marks)</span>(a) Calculate the overall energy change for the combustion of methane: CH₄ + 2O₂ → CO₂ + 2H₂O<br>Bond energies: C–H = 413 kJ/mol, O=O = 498 kJ/mol, C=O = 805 kJ/mol, O–H = 464 kJ/mol<br>State whether the reaction is exothermic or endothermic. <span class="tag tag-both">Both</span></p>
+<textarea class="abox" id="q2a" style="min-height:80px" placeholder="Bonds broken: ... Bonds made: ... Energy change = ... Exo/endo because..."></textarea>
+<button class="rev-btn" onclick="tog('ms2a')">Show Mark Scheme</button>
+<div class="ms" id="ms2a"><strong>✅ Bonds broken (reactants):</strong> 4 × C–H + 2 × O=O = (4 × 413) + (2 × 498) = 1652 + 996 = <strong>2648 kJ</strong> ✓<br><strong>Bonds made (products):</strong> 2 × C=O + 4 × O–H = (2 × 805) + (4 × 464) = 1610 + 1856 = <strong>3466 kJ</strong> ✓<br>Energy change = 2648 − 3466 = <strong>−818 kJ/mol</strong> ✓<br><strong>Exothermic</strong> — the energy released forming new bonds is greater than the energy required to break the bonds in the reactants ✓<br><span style="color:#c62828">⚠️ Common error: miscounting bonds. CH₄ has 4 C–H bonds, not 2. Always draw out the structure.</span></div>
+
+<p class="qn"><span class="mk">(3 marks)</span>(b) Draw and label a reaction profile diagram for an exothermic reaction. On your diagram, label: (i) the reactants, (ii) the products, (iii) the activation energy, (iv) the overall energy change. <span class="tag tag-both">Both</span></p>
+<textarea class="abox" id="q2b" style="min-height:60px" placeholder="Describe what your diagram would show..."></textarea>
+<button class="rev-btn" onclick="tog('ms2b')">Show Mark Scheme</button>
+<div class="ms" id="ms2b"><strong>✅</strong> Reactants drawn at a HIGHER energy level than products (because it's exothermic — energy is released) ✓. A curve/peak between reactants and products showing the transition state. Activation energy = vertical distance from reactant energy level to the peak of the curve ✓. Overall energy change = vertical distance from reactant level DOWN to product level, labelled with a downward arrow ✓.<br><span style="color:#c62828">⚠️ For endothermic: products are HIGHER than reactants. The overall energy change arrow points upward.</span></div>
+
+<p class="qn"><span class="mk">(2 marks)</span>(c) A catalyst is added to the reaction. State what happens to (i) the activation energy and (ii) the overall energy change. <span class="tag tag-both">Both</span></p>
+<textarea class="abox" id="q2c" placeholder="(i) activation energy... (ii) overall energy change..."></textarea>
+<button class="rev-btn" onclick="tog('ms2c')">Show Mark Scheme</button>
+<div class="ms" id="ms2c"><strong>✅</strong> (i) The activation energy is lowered — the catalyst provides an alternative reaction pathway with a lower activation energy ✓<br>(ii) The overall energy change is NOT affected / remains the same ✓<br><span style="color:#c62828">⚠️ AQA mark scheme requires the phrase "alternative reaction pathway" — saying "lowers the activation energy" alone may only get 1 mark.</span></div>
+
+<h3>🔋 Chemical Cells &amp; Fuel Cells <span class="tag tag-sep">Separate (8462) only — Spec 4.5.2</span></h3>
+<div class="info">
+<strong>Chemical cells</strong> produce a voltage (potential difference) when two different metals are used as electrodes in an electrolyte. The further apart the two metals are in the reactivity series, the <strong>greater the voltage</strong>.<br><br>
+<strong>Hydrogen fuel cells:</strong> hydrogen + oxygen → water. The overall reaction is: 2H₂ + O₂ → 2H₂O. The only product is water — so fuel cells are much cleaner than burning fossil fuels. However, hydrogen is difficult to store (flammable, needs high pressure or very low temperature) and most hydrogen is currently produced from fossil fuels.
+</div>
+
+<p class="qn"><span class="mk">(3 marks)</span>(d) A student sets up two cells. Cell A: zinc and copper electrodes. Cell B: magnesium and copper electrodes. Both use the same electrolyte. Predict which cell produces the higher voltage and explain why. <span class="tag tag-sep">Separate</span></p>
+<textarea class="abox" id="q2d" placeholder="Prediction + explanation..."></textarea>
+<button class="rev-btn" onclick="tog('ms2d')">Show Mark Scheme</button>
+<div class="ms" id="ms2d"><strong>✅</strong> Cell B (magnesium and copper) produces the higher voltage ✓ because magnesium is more reactive than zinc ✓, meaning there is a greater difference in reactivity between the two electrodes ✓. The greater the difference in reactivity, the greater the potential difference / voltage produced.</div>
+</div>
+</div>
+
+<!-- T3: RATES & EQUILIBRIUM -->
+<div class="section" id="t3">
+<div class="wk-hdr" style="background:#4527a0"><h2>🔬 Rates of Reaction &amp; Equilibrium</h2><p>Paper 2 | Topic 6 (8462) / 4.6 | <span class="tag tag-both">Both</span> <span class="tag tag-ht">HT: tangent method, Le Chatelier's</span></p></div>
+<div class="wk-body">
+<div class="grade-tip"><strong>🎯 Exam impact:</strong> The tangent method for calculating rate at a specific time appears on almost every Paper 2 Higher. Le Chatelier's principle questions on the Haber process are virtually guaranteed.</div>
+
+<div class="examiner"><strong>🔴 Examiner Report Insight (2022):</strong> On the 6-mark Haber process question, the ratio of Level 1 : Level 2 : Level 3 was roughly <strong>40 : 20 : 20</strong>, with 20% scoring zero. Students who only discussed rate OR yield (but not both) were confined to Level 1. For the tangent method: "Many did not annotate their graph; those who read their coordinates incorrectly made it very difficult for examiners to judge. <strong>Students should always show their working in full, including annotating the graph.</strong>"</div>
+
+<h3>📏 The Tangent Method – Calculating Rate at a Specific Time <span class="tag tag-ht">HT</span></h3>
+<div class="info">
+To find the rate of reaction at a specific time from a curved graph:<br>
+1. Find the point on the curve at the required time<br>
+2. Draw a <strong>tangent</strong> — a straight line that just touches the curve at that one point<br>
+3. Make the tangent line as <strong>LONG as possible</strong> across the graph for accuracy<br>
+4. Pick two points on the tangent line that are easy to read (where it crosses grid lines)<br>
+5. <strong>Rate = change in y ÷ change in x</strong> (the gradient of the tangent)<br>
+6. Include <strong>units</strong> from the axes (e.g. cm³/s, g/s)
+</div>
+
+<h3>✏️ Worked Example – Tangent Calculation <span class="tag tag-ht">HT</span></h3>
+<div class="worked">
+<strong>Q:</strong> A tangent drawn at t = 30 s passes through (10, 5) and (50, 45) on a graph of gas volume (cm³) vs time (s). Calculate the rate at 30 s.<br><br>
+<span class="step">Step 1:</span> Change in y = 45 − 5 = 40 cm³<br>
+<span class="step">Step 2:</span> Change in x = 50 − 10 = 40 s<br>
+<span class="step">Step 3:</span> Rate = 40 ÷ 40 = <strong>1.0 cm³/s</strong><br>
+<em>Always annotate the graph — draw a triangle on the tangent and write the coordinates you read.</em>
+</div>
+
+<h3>⚖️ Reversible Reactions &amp; Le Chatelier's Principle <span class="tag tag-both">Both (HT only)</span></h3>
+<div class="info">
+<strong>Le Chatelier's Principle (AQA spec 4.6.2):</strong> If the conditions of a system at equilibrium are changed, the position of equilibrium shifts to <strong>oppose the change</strong>.<br><br>
+<strong>Temperature:</strong> ↑ temperature → equilibrium shifts in the <strong>endothermic direction</strong> (absorbs excess heat) | ↓ temperature → shifts in the <strong>exothermic direction</strong><br>
+<strong>Pressure (gases only):</strong> ↑ pressure → equilibrium shifts towards the side with <strong>fewer moles of gas</strong> | ↓ pressure → shifts towards the side with <strong>more moles of gas</strong><br>
+<strong>Concentration:</strong> ↑ concentration of a reactant → shifts towards <strong>products</strong> to use up the extra reactant<br>
+<strong>Catalyst:</strong> Does NOT change the position of equilibrium or the yield. It increases the rate of BOTH forward and reverse reactions equally, so equilibrium is reached faster.
+</div>
+
+<h3>📝 Exam-style Questions</h3>
+<p class="qn"><span class="mk">(3 marks)</span>(a) The Haber process: N₂(g) + 3H₂(g) ⇌ 2NH₃(g). The forward reaction is exothermic. Explain the effect of increasing the temperature on (i) the yield of ammonia and (ii) the rate of reaction. <span class="tag tag-both">Both HT</span></p>
+<textarea class="abox" id="q3a" style="min-height:70px" placeholder="Discuss BOTH yield AND rate — this is essential for full marks..."></textarea>
+<button class="rev-btn" onclick="tog('ms3a')">Show Mark Scheme</button>
+<div class="ms" id="ms3a"><strong>✅</strong> Increasing temperature shifts the position of equilibrium in the endothermic (reverse) direction to oppose the increase in temperature ✓, so the yield of ammonia decreases ✓. However, increasing temperature increases the rate of reaction because particles have more kinetic energy and a greater proportion of collisions have energy equal to or greater than the activation energy ✓.<br><span style="color:#c62828">⚠️ You MUST discuss both yield and rate — students who only address one are confined to Level 1 in 6-mark versions.</span></div>
+
+<p class="qn"><span class="mk">(2 marks)</span>(b) Explain why increasing the pressure increases the yield of ammonia. <span class="tag tag-both">Both HT</span></p>
+<textarea class="abox" id="q3b" placeholder="Count moles on each side..."></textarea>
+<button class="rev-btn" onclick="tog('ms3b')">Show Mark Scheme</button>
+<div class="ms" id="ms3b"><strong>✅</strong> There are 4 moles of gas on the left-hand side (1 N₂ + 3 H₂) and only 2 moles of gas on the right (2 NH₃) ✓. Increasing pressure shifts the position of equilibrium towards the side with fewer moles of gas (the right / products) to oppose the increase in pressure, so more ammonia is produced ✓.</div>
+
+<p class="qn"><span class="mk">(3 marks)</span>(c) In the Contact process: 2SO₂(g) + O₂(g) ⇌ 2SO₃(g). The forward reaction is exothermic. Predict and explain the effect on the equilibrium yield of SO₃ if: (i) temperature is decreased, (ii) pressure is increased, (iii) a catalyst is added. <span class="tag tag-both">Both HT</span></p>
+<textarea class="abox" id="q3c" style="min-height:80px" placeholder="(i)... (ii)... (iii)..."></textarea>
+<button class="rev-btn" onclick="tog('ms3c')">Show Mark Scheme</button>
+<div class="ms" id="ms3c"><strong>✅</strong> (i) Decreasing temperature shifts equilibrium in the exothermic (forward) direction to oppose the decrease, so yield of SO₃ increases ✓<br>(ii) 3 moles of gas on left (2 SO₂ + 1 O₂) → 2 moles of gas on right (2 SO₃). Higher pressure shifts to side with fewer moles (right/forward), so yield increases ✓<br>(iii) A catalyst does NOT change the position of equilibrium or the yield — it only increases the rate at which equilibrium is reached by increasing the rate of both forward and reverse reactions equally ✓</div>
+
+<p class="qn"><span class="mk">(3 marks)</span>(d) A student plots gas volume (cm³) vs time (s) for a reaction. At 40 seconds, they draw a tangent. The tangent passes through coordinates (20, 12) and (60, 44). Calculate the rate of reaction at 40 seconds. Give appropriate units. <span class="tag tag-ht">HT</span></p>
+<textarea class="abox" id="q3d" placeholder="Show working + units..."></textarea>
+<button class="rev-btn" onclick="tog('ms3d')">Show Mark Scheme</button>
+<div class="ms" id="ms3d"><strong>✅</strong> Change in y = 44 − 12 = 32 cm³ ✓<br>Change in x = 60 − 20 = 40 s ✓<br>Rate = 32 ÷ 40 = <strong>0.80 cm³/s</strong> ✓<br><span style="color:#c62828">⚠️ Units come from the axes. Do not write "cm³/°C" or "C°" — these errors are noted in examiner reports.</span></div>
+</div>
+</div>
+
+<!-- T4: ACIDS & TITRATIONS -->
+<div class="section" id="t4">
+<div class="wk-hdr" style="background:#2e7d32"><h2>🧪 Acids, Strong vs Weak &amp; Titrations</h2><p>Paper 1 | Topic 4 (8462) / 4.4 | <span class="tag tag-both">Both</span> <span class="tag tag-sep">Sep: titration calcs (4.4.2.5), strong/weak acids (4.4.1.5)</span></p></div>
+<div class="wk-body">
+<div class="grade-tip"><strong>🎯 Exam impact:</strong> Strong vs weak acids (HT) appears almost every year. Separate students face titration calculations worth 5–6 marks — among the most predictable marks on the paper.</div>
+
+<h3>💪 Strong vs Weak Acids <span class="tag tag-ht">HT</span> <span class="tag tag-both">Both (8464 HT &amp; 8462 HT)</span></h3>
+<div class="info">
+<strong>Strong acid</strong> (AQA spec 4.4.1.5): <strong>completely ionised</strong> in aqueous solution. Every acid molecule dissociates into ions.<br>
+HCl(aq) → H⁺(aq) + Cl⁻(aq) &nbsp; [single arrow — the ionisation is complete]<br>
+Examples: hydrochloric acid (HCl), sulfuric acid (H₂SO₄), nitric acid (HNO₃).<br><br>
+<strong>Weak acid:</strong> only <strong>partially ionised</strong> in aqueous solution. The ionisation is a reversible reaction — equilibrium lies to the LEFT.<br>
+CH₃COOH(aq) ⇌ CH₃COO⁻(aq) + H⁺(aq) &nbsp; [reversible arrow — equilibrium]<br>
+Examples: ethanoic acid, citric acid, carbonic acid.
+</div>
+
+<div class="examiner"><strong>🔴 Examiner Report Insight:</strong> AQA specifically requires: "A strong acid is <strong>completely ionised</strong> in aqueous solution" and "A weak acid is <strong>only partially ionised</strong> in aqueous solution." Do NOT confuse strong/weak with concentrated/dilute — these are different concepts. Concentration = amount of acid per unit volume. Strength = degree of ionisation. You can have a dilute strong acid or a concentrated weak acid.</div>
+
+<p class="qn"><span class="mk">(3 marks)</span>(a) A student has two acids at the same concentration: 0.1 mol/dm³ HCl and 0.1 mol/dm³ ethanoic acid. Compare the pH, the electrical conductivity, and the rate of reaction with magnesium ribbon. <span class="tag tag-ht">HT</span></p>
+<textarea class="abox" id="q4a" style="min-height:75px" placeholder="pH: ... Conductivity: ... Rate of reaction: ..."></textarea>
+<button class="rev-btn" onclick="tog('ms4a')">Show Mark Scheme</button>
+<div class="ms" id="ms4a"><strong>✅</strong> HCl has a lower pH (more acidic) than ethanoic acid because HCl is completely ionised, producing a higher concentration of H⁺ ions in solution ✓. HCl solution has higher electrical conductivity because there are more free ions in solution to carry the charge ✓. HCl reacts faster with magnesium because the higher concentration of H⁺ ions means more frequent successful collisions between H⁺ ions and the magnesium ✓.<br><em>Note: both acids would produce the same total volume of hydrogen gas (same number of moles of acid), just at different rates.</em></div>
+
+<h3>📐 Titration Calculations <span class="tag tag-sep">Separate (8462) only — Spec 4.4.2.5</span></h3>
+<div class="worked">
+<strong>Q:</strong> 25.0 cm³ of NaOH is neutralised by 22.5 cm³ of 0.10 mol/dm³ HCl. NaOH + HCl → NaCl + H₂O. Calculate the concentration of NaOH in mol/dm³.<br><br>
+<span class="step">Step 1 — moles of known (HCl):</span> Convert volume: 22.5 cm³ = 22.5 ÷ 1000 = 0.0225 dm³<br>Moles of HCl = concentration × volume = 0.10 × 0.0225 = <strong>0.00225 mol</strong><br>
+<span class="step">Step 2 — use equation ratio:</span> 1 mol NaOH : 1 mol HCl, so moles of NaOH = 0.00225 mol<br>
+<span class="step">Step 3 — concentration of unknown:</span> Volume of NaOH = 25.0 ÷ 1000 = 0.025 dm³<br>Concentration = moles ÷ volume = 0.00225 ÷ 0.025 = <strong>0.09 mol/dm³</strong>
+</div>
+
+<div class="examiner"><strong>🔴 Examiner Report Insight (titrations):</strong> Common errors include: not converting cm³ to dm³ (÷1000); using the wrong ratio from the balanced equation (e.g. using 1:1 when the equation shows 2:1); and dividing by the wrong volume at the final step (using the acid volume instead of the alkali volume, or vice versa). Always clearly label which substance you're calculating moles for at each step.</div>
+
+<p class="qn"><span class="mk">(5 marks)</span>(b) 25.0 cm³ of potassium hydroxide (KOH) is titrated with 0.050 mol/dm³ sulfuric acid (H₂SO₄). The mean titre is 20.0 cm³.<br>2KOH + H₂SO₄ → K₂SO₄ + 2H₂O<br>Calculate the concentration of KOH in (i) mol/dm³ and (ii) g/dm³. <span class="tag tag-sep">Separate (8462)</span></p>
+<textarea class="abox" id="q4b" style="min-height:85px" placeholder="Show all working — watch the 2:1 ratio!"></textarea>
+<button class="rev-btn" onclick="tog('ms4b')">Show Mark Scheme</button>
+<div class="ms" id="ms4b"><strong>✅</strong> Moles of H₂SO₄ = 0.050 × (20.0 ÷ 1000) = 0.050 × 0.020 = <strong>0.001 mol</strong> ✓<br>From equation: 2 mol KOH reacts with 1 mol H₂SO₄, so moles of KOH = 0.001 × 2 = <strong>0.002 mol</strong> ✓<br>Concentration of KOH = 0.002 ÷ (25.0 ÷ 1000) = 0.002 ÷ 0.025 = <strong>0.08 mol/dm³</strong> ✓<br>Mr of KOH = 39 + 16 + 1 = 56 ✓<br>Concentration in g/dm³ = 0.08 × 56 = <strong>4.48 g/dm³</strong> ✓</div>
+</div>
+</div>
+
+<!-- T5: ELECTROLYSIS -->
+<div class="section" id="t5">
+<div class="wk-hdr" style="background:#6a1b9a"><h2>⚗️ Electrolysis &amp; Half Equations</h2><p>Paper 1 | Topic 4 (8462) / 4.4.3 | <span class="tag tag-both">Both</span> <span class="tag tag-ht">HT: half equations</span></p></div>
+<div class="wk-body">
+<div class="grade-tip"><strong>🎯 Exam impact:</strong> Half equations and predicting products of aqueous electrolysis are tested every year on Higher tier. These are reliable marks IF you learn the rules — but examiners report that many students still lose marks here.</div>
+
+<div class="examiner"><strong>🔴 Examiner Report Insight (2022):</strong> "The half-equation was often <strong>missing the electrons</strong>, or the <strong>electrons were on the wrong side</strong> of the equation." Only <strong>10% of students scored full marks</strong> on the metal extraction/electrolysis question. Many students said aluminium would be "extracted by a more reactive metal" instead of electrolysis — showing a misunderstanding of the reactivity series in this context.</div>
+
+<div class="info">
+<strong>Rules for predicting products of aqueous electrolysis (MUST memorise):</strong><br><br>
+<strong>At the cathode (negative electrode) — reduction (ions GAIN electrons):</strong><br>
+If the metal is MORE reactive than hydrogen → <strong>hydrogen gas</strong> is produced (from H⁺ ions in water)<br>
+If the metal is LESS reactive than hydrogen → <strong>the metal</strong> is deposited<br><br>
+<strong>At the anode (positive electrode) — oxidation (ions LOSE electrons):</strong><br>
+If a <strong>halide ion</strong> (Cl⁻, Br⁻, I⁻) is present → the <strong>halogen gas</strong> is produced<br>
+If NO halide ion is present → <strong>oxygen gas</strong> is produced (from OH⁻ ions in water)
+</div>
+
+<div class="warn">⚠️ <strong>Remember:</strong> Cathode = <strong>C</strong>ation (positive ion) goes here = <strong>reduction</strong> (gain electrons). Anode = <strong>A</strong>nion (negative ion) goes here = <strong>oxidation</strong> (lose electrons). Mnemonic: <strong>OILRIG</strong> — Oxidation Is Loss (of electrons), Reduction Is Gain.</div>
+
+<h3>📋 Predict the Products <span class="tag tag-both">Both</span></h3>
+<table class="ft-table" id="elyT">
+<tr><th>Electrolyte</th><th>Product at cathode (−)</th><th>Product at anode (+)</th></tr>
+<tr><td>Molten lead bromide (PbBr₂)</td><td><input data-ans="lead"></td><td><input data-ans="bromine"></td></tr>
+<tr><td>Molten aluminium oxide (Al₂O₃)</td><td><input data-ans="aluminium"></td><td><input data-ans="oxygen"></td></tr>
+<tr><td>Aqueous copper sulfate (CuSO₄)</td><td><input data-ans="copper"></td><td><input data-ans="oxygen"></td></tr>
+<tr><td>Aqueous sodium chloride — brine (NaCl)</td><td><input data-ans="hydrogen"></td><td><input data-ans="chlorine"></td></tr>
+<tr><td>Aqueous sodium sulfate (Na₂SO₄)</td><td><input data-ans="hydrogen"></td><td><input data-ans="oxygen"></td></tr>
+</table>
+<button class="chk" onclick="checkT('elyT')">Check Answers</button> <span class="score" id="elyTSc"></span>
+
+<h3>📝 Half Equation Practice <span class="tag tag-ht">HT</span></h3>
+<p class="qn"><span class="mk">(2 marks)</span>(a) Write the half equation for the formation of lead at the cathode during electrolysis of molten PbBr₂.</p>
+<textarea class="abox" id="q5a" placeholder="Half equation — remember electrons!"></textarea>
+<button class="rev-btn" onclick="tog('ms5a')">Show Mark Scheme</button>
+<div class="ms" id="ms5a"><strong>✅ Pb²⁺ + 2e⁻ → Pb</strong><br>1 mark: correct formula and charge on ion. 1 mark: correct number of electrons on the correct side.<br>This is <strong>reduction</strong> — positive ions gain electrons at the cathode.</div>
+
+<p class="qn"><span class="mk">(2 marks)</span>(b) Write the half equation for the formation of bromine at the anode during electrolysis of molten PbBr₂.</p>
+<textarea class="abox" id="q5b" placeholder="Half equation..."></textarea>
+<button class="rev-btn" onclick="tog('ms5b')">Show Mark Scheme</button>
+<div class="ms" id="ms5b"><strong>✅ 2Br⁻ → Br₂ + 2e⁻</strong><br>1 mark: correct Br₂ (diatomic molecule). 1 mark: 2e⁻ on the correct (product) side.<br>This is <strong>oxidation</strong> — negative ions lose electrons at the anode.</div>
+
+<p class="qn"><span class="mk">(2 marks)</span>(c) Write the half equation for the production of oxygen at the anode during electrolysis of aqueous copper sulfate.</p>
+<textarea class="abox" id="q5c" placeholder="This one involves hydroxide ions..."></textarea>
+<button class="rev-btn" onclick="tog('ms5c')">Show Mark Scheme</button>
+<div class="ms" id="ms5c"><strong>✅ 4OH⁻ → O₂ + 2H₂O + 4e⁻</strong><br>This is the standard half equation for oxygen production at the anode from aqueous solutions. The OH⁻ ions come from the water. This is oxidation — OH⁻ ions lose electrons.</div>
+
+<p class="qn"><span class="mk">(4 marks)</span>(d) During electrolysis of concentrated sodium chloride solution (brine), three useful products are made. Name all three, state which electrode each forms at, and write the half equation for the production of hydrogen at the cathode. <span class="tag tag-both">Both (HT for half eq)</span></p>
+<textarea class="abox" id="q5d" style="min-height:80px" placeholder="Three products + electrodes + half equation..."></textarea>
+<button class="rev-btn" onclick="tog('ms5d')">Show Mark Scheme</button>
+<div class="ms" id="ms5d"><strong>✅</strong> Hydrogen at cathode (negative electrode) ✓ | Chlorine at anode (positive electrode) ✓ | Sodium hydroxide solution remains in the electrolyte ✓<br>Half equation: <strong>2H⁺ + 2e⁻ → H₂</strong> ✓<br>Hydrogen is produced instead of sodium because sodium is more reactive than hydrogen.<br><span style="color:#c62828">⚠️ Don't forget sodium hydroxide as the third product — many students only name two.</span></div>
+</div>
+</div>
+
+<!-- T6: BONDING -->
+<div class="section" id="t6">
+<div class="wk-hdr" style="background:#00695c"><h2>🔗 Bonding, Structure &amp; Properties – 6-Mark Territory</h2><p>Paper 1 | Topic 2 (8462) / 4.2 | <span class="tag tag-both">Both</span> <span class="tag tag-sep">Sep: nanoparticles (4.2.3)</span></p></div>
+<div class="wk-body">
+<div class="grade-tip"><strong>🎯 Exam impact:</strong> "Compare the structure and properties of..." is the single most common 6-mark question topic across all AQA Chemistry papers. Getting Level 3 requires precise terminology and cause-and-effect reasoning.</div>
+
+<div class="examiner"><strong>🔴 Examiner Report Insight (2022–2023):</strong> "Students lost credit because they confused <strong>atoms and molecules</strong> (e.g. 'calcium atoms are smaller than potassium atoms' or 'calcium chloride <em>molecules</em> have stronger ionic bonds')." Also: "Misuse of terminology was common at both tiers — confusing <strong>'weak bonds'</strong> with '<strong>weak intermolecular forces</strong>'. Covalent bonds within molecules are strong; it is the intermolecular forces between molecules that are weak."<br><br>Key rule: <strong>when a simple molecular substance melts or boils, it is the weak intermolecular forces between molecules that are overcome — NOT the strong covalent bonds within the molecules.</strong></div>
+
+<h3>🃏 Structure Comparison Flashcards — Learn the AQA Key Phrases</h3>
+<p class="fc-hint">Click to flip — these are the exact phrases examiners look for</p>
+<div class="fc-area">
+<div class="fc" onclick="this.classList.toggle('flip')"><div class="fc-in"><div class="fc-f">Why does NaCl have a high melting point?</div><div class="fc-b">Giant ionic lattice. Strong electrostatic forces of attraction between oppositely charged ions, acting in all directions. Lots of energy needed to overcome these.</div></div></div>
+<div class="fc" onclick="this.classList.toggle('flip')"><div class="fc-in"><div class="fc-f">Why does H₂O have a low boiling point?</div><div class="fc-b">Simple molecular structure. Weak INTERMOLECULAR forces between molecules. Little energy needed to overcome these. (NOT the covalent bonds — those are strong.)</div></div></div>
+<div class="fc" onclick="this.classList.toggle('flip')"><div class="fc-in"><div class="fc-f">Why does diamond have a very high melting point?</div><div class="fc-b">Giant covalent structure. Each carbon atom bonded to 4 others by strong covalent bonds. Many strong covalent bonds must be broken, requiring large amounts of energy.</div></div></div>
+<div class="fc" onclick="this.classList.toggle('flip')"><div class="fc-in"><div class="fc-f">Why does graphite conduct electricity?</div><div class="fc-b">Each carbon bonded to only 3 others. One electron per carbon atom is delocalised and free to move through the layers, allowing it to carry electrical charge.</div></div></div>
+<div class="fc" onclick="this.classList.toggle('flip')"><div class="fc-in"><div class="fc-f">Why are metals malleable?</div><div class="fc-b">Layers of metal ions can slide over each other. The delocalised electrons hold the structure together in its new shape (metallic bonding is non-directional).</div></div></div>
+<div class="fc" onclick="this.classList.toggle('flip')"><div class="fc-in"><div class="fc-f">Why do metals conduct electricity?</div><div class="fc-b">Metallic bonding: delocalised electrons are free to move through the structure, carrying electrical charge / an electric current.</div></div></div>
+</div>
+
+<h3>📝 6-Mark Comparison Practice <span class="tag tag-both">Both</span></h3>
+<p class="qn"><span class="mk">(6 marks)</span>(a) Compare and explain the differences in melting point, electrical conductivity, and solubility in water between sodium chloride (NaCl) and tetrachloromethane (CCl₄).</p>
+<textarea class="abox" id="q6a" style="min-height:130px" placeholder="Write in paragraphs: structure type → bonding → explain each property for both substances..."></textarea>
+<button class="rev-btn" onclick="tog('ms6a')">Show Mark Scheme</button>
+<div class="ms" id="ms6a"><strong>✅ Level 3 (5–6 marks) indicative content:</strong><br><br>
+<strong>NaCl:</strong> Giant ionic lattice. Strong electrostatic forces of attraction between oppositely charged Na⁺ and Cl⁻ ions in all directions. High melting point because a large amount of energy is needed to overcome many strong ionic bonds. Conducts electricity when molten or dissolved in water because ions are free to move and carry charge. Does not conduct as a solid because ions are held in fixed positions. Soluble in water because water molecules can separate the ions.<br><br>
+<strong>CCl₄:</strong> Simple covalent / molecular structure. Weak intermolecular forces between CCl₄ molecules. Low melting point because only a small amount of energy is needed to overcome the weak intermolecular forces between molecules. Does not conduct electricity in any state because there are no free ions or delocalised electrons to carry charge. Insoluble in water.<br><br>
+<span style="color:#c62828">⚠️ To hit Level 3: use "strong electrostatic forces between oppositely charged ions", "weak intermolecular forces" (NOT "weak bonds"), "ions free to move", and "no free ions or delocalised electrons". Structure your answer logically — don't jump between properties.</span></div>
+
+<h3>🔬 Nanoparticles <span class="tag tag-sep">Separate (8462) only — Spec 4.2.3</span></h3>
+<div class="info">
+<strong>Nanoparticles</strong> are 1–100 nm in size (where 1 nm = 1 × 10⁻⁹ m). They have a very high <strong>surface area to volume ratio</strong> compared to the same material in bulk. This gives them different properties: different colours, higher reactivity, greater strength. Uses include: catalysts, sunscreens (zinc oxide nanoparticles), antimicrobial coatings (silver nanoparticles), drug delivery, electronics. Potential risks: they are so small they may enter cells; possible toxicity and environmental accumulation are not yet fully understood.
+</div>
+
+<p class="qn"><span class="mk">(2 marks)</span>(b) Explain why nanoparticles of a metal are more effective as catalysts than the same mass of the metal in bulk form. <span class="tag tag-sep">Separate</span></p>
+<textarea class="abox" id="q6b" placeholder="Your explanation..."></textarea>
+<button class="rev-btn" onclick="tog('ms6b')">Show Mark Scheme</button>
+<div class="ms" id="ms6b"><strong>✅</strong> Nanoparticles have a much higher surface area to volume ratio than the bulk material ✓, so more atoms are exposed on the surface and available to catalyse / speed up the reaction ✓.</div>
+</div>
+</div>
+
+<!-- T7: ORGANIC (SEPARATE) -->
+<div class="section" id="t7">
+<div class="wk-hdr" style="background:#ff6f00"><h2>🛢️ Organic Chemistry – Separate Only Content</h2><p>Paper 2 | Topic 7 (8462) / 4.7 | <span class="tag tag-sep">Separate (8462) Only</span></p></div>
+<div class="wk-body">
+<div class="grade-tip"><strong>🎯 Exam impact:</strong> Separate students can gain 10–15 marks from organic chemistry content that Combined students don't cover. These are reliable marks if you learn functional groups, naming, and reactions for each homologous series.</div>
+
+<div class="info">
+<strong>Separate-only homologous series (AQA spec 4.7.2 and 4.7.3):</strong><br><br>
+<strong>Alcohols</strong> — functional group: <strong>–OH</strong>. General formula: CₙH₂ₙ₊₁OH<br>
+First four: methanol (CH₃OH), ethanol (C₂H₅OH), propanol (C₃H₇OH), butanol (C₄H₉OH)<br>
+Properties: dissolve in water to form neutral solutions, react with sodium to produce hydrogen, burn in air (combustion), can be oxidised to carboxylic acids.<br><br>
+<strong>Carboxylic acids</strong> — functional group: <strong>–COOH</strong>. General formula: CₙH₂ₙ₊₁COOH<br>
+First four: methanoic acid (HCOOH), ethanoic acid (CH₃COOH), propanoic acid (C₂H₅COOH), butanoic acid (C₃H₇COOH)<br>
+Properties: dissolve in water to produce <strong>acidic solutions</strong>. They are <strong>weak acids</strong> (only partially ionised). React with carbonates to produce salt + water + CO₂. React with alcohols (+ acid catalyst) to produce <strong>esters</strong>.<br><br>
+<strong>Esters</strong> — made from: alcohol + carboxylic acid → ester + water (in the presence of an acid catalyst, e.g. concentrated sulfuric acid). This is called <strong>esterification</strong>. Esters have sweet/fruity smells and are used as flavourings and perfumes.
+</div>
+
+<div class="examiner"><strong>🔴 Common mistake:</strong> When naming carboxylic acids, count the carbon in the –COOH group as part of the chain. E.g. CH₃COOH has 2 carbons total → ethanoic acid (not methanoic acid). Also: students often forget that carboxylic acids are specifically <strong>weak</strong> acids — they are only partially ionised in solution.</div>
+
+<h3>📋 Naming Practice <span class="tag tag-sep">Separate</span></h3>
+<table class="ft-table" id="orgT">
+<tr><th>Type</th><th>Formula</th><th>Name</th></tr>
+<tr><td>Alcohol</td><td>CH₃OH</td><td><input data-ans="methanol"></td></tr>
+<tr><td>Alcohol</td><td>C₂H₅OH</td><td><input data-ans="ethanol"></td></tr>
+<tr><td>Alcohol</td><td>C₃H₇OH</td><td><input data-ans="propanol"></td></tr>
+<tr><td>Carboxylic acid</td><td>HCOOH</td><td><input data-ans="methanoic acid"></td></tr>
+<tr><td>Carboxylic acid</td><td>CH₃COOH</td><td><input data-ans="ethanoic acid"></td></tr>
+<tr><td>Carboxylic acid</td><td>C₂H₅COOH</td><td><input data-ans="propanoic acid"></td></tr>
+</table>
+<button class="chk" onclick="checkT('orgT')">Check Answers</button> <span class="score" id="orgTSc"></span>
+
+<h3>📝 Exam-style Questions</h3>
+<p class="qn"><span class="mk">(2 marks)</span>(a) Ethanol can be produced by the fermentation of glucose (a sugar). Write the word equation and state two conditions needed for fermentation to occur.</p>
+<textarea class="abox" id="q7a" placeholder="Word equation + 2 conditions..."></textarea>
+<button class="rev-btn" onclick="tog('ms7a')">Show Mark Scheme</button>
+<div class="ms" id="ms7a"><strong>✅</strong> glucose → ethanol + carbon dioxide ✓<br>Conditions (any two): yeast (provides the enzymes) ✓ | warm temperature (25–37°C, optimum for enzymes) ✓ | anaerobic conditions (absence of oxygen) ✓</div>
+
+<p class="qn"><span class="mk">(3 marks)</span>(b) Ethanoic acid reacts with ethanol in the presence of a concentrated sulfuric acid catalyst. Name the type of reaction, name the organic product, and suggest one use of this product.</p>
+<textarea class="abox" id="q7b" placeholder="Reaction type, product, use..."></textarea>
+<button class="rev-btn" onclick="tog('ms7b')">Show Mark Scheme</button>
+<div class="ms" id="ms7b"><strong>✅</strong> The reaction type is <strong>esterification</strong> ✓. The organic product is <strong>ethyl ethanoate</strong> (an ester) ✓. Esters are used as <strong>flavourings and/or perfumes</strong> because of their sweet, fruity smells ✓.</div>
+
+<p class="qn"><span class="mk">(3 marks)</span>(c) Compare addition polymerisation and condensation polymerisation. In your answer, name the type of monomer needed for each and state what is different about the products. <span class="tag tag-sep">Separate — Spec 4.7.3</span></p>
+<textarea class="abox" id="q7c" style="min-height:75px" placeholder="Addition poly: monomer type + products... Condensation poly: monomer type + products..."></textarea>
+<button class="rev-btn" onclick="tog('ms7c')">Show Mark Scheme</button>
+<div class="ms" id="ms7c"><strong>✅</strong> Addition polymerisation: uses alkene monomers (with C=C double bonds). Only product is the polymer — no other molecule is produced ✓.<br>Condensation polymerisation: uses monomers with <strong>two functional groups</strong> (e.g. a dicarboxylic acid + a diol, or amino acids) ✓. Produces the polymer <strong>AND a small molecule</strong> (usually water) as a by-product ✓.<br><em>AQA may also ask about natural condensation polymers — proteins (from amino acids) and starch (from sugars) are examples.</em></div>
+</div>
+</div>
+
+<!-- T8: ANALYSIS -->
+<div class="section" id="t8">
+<div class="wk-hdr" style="background:#1565c0"><h2>🔍 Chemical Analysis &amp; Identifying Substances</h2><p>Paper 2 | Topic 8 (8462) / 4.8 | <span class="tag tag-both">Both</span> <span class="tag tag-sep">Sep: ion tests (4.8.2), flame emission spectroscopy (4.8.3)</span></p></div>
+<div class="wk-body">
+<div class="grade-tip"><strong>🎯 Exam impact:</strong> Ion identification tests are predictable marks that appear on nearly every Paper 2. These are free marks for students who learn the tests thoroughly.</div>
+
+<div class="examiner"><strong>🔴 Examiner Report Insight (2022):</strong> Only around <strong>33% of students scored full marks</strong> on the ion identification question. "A variety of tests were chosen, with the most common incorrect response being the use of <strong>flame tests when a NaOH precipitation test was required</strong>." Also: "Acceptable results included shades of blue precipitate, e.g. pale/light blue, but answers giving <strong>two colours such as green/blue were not credited</strong>."</div>
+
+<h3>📋 Tests for Gases <span class="tag tag-both">Both (8464 &amp; 8462)</span></h3>
+<table class="ft-table" id="gasT">
+<tr><th>Gas</th><th>Test</th><th>Positive result</th></tr>
+<tr><td>Hydrogen (H₂)</td><td><input data-ans="burning splint"></td><td><input data-ans="squeaky pop"></td></tr>
+<tr><td>Oxygen (O₂)</td><td><input data-ans="glowing splint"></td><td><input data-ans="relights"></td></tr>
+<tr><td>Carbon dioxide (CO₂)</td><td><input data-ans="limewater"></td><td><input data-ans="turns milky"></td></tr>
+<tr><td>Chlorine (Cl₂)</td><td><input data-ans="damp litmus paper"></td><td><input data-ans="bleaches white"></td></tr>
+</table>
+<button class="chk" onclick="checkT('gasT')">Check Answers</button> <span class="score" id="gasTSc"></span>
+
+<h3>📋 Tests for Metal Ions (Cations) <span class="tag tag-sep">Separate (8462) — Spec 4.8.2</span></h3>
+<div class="info">
+<strong>Flame tests (clean wire loop dipped in acid, then sample, held in Bunsen flame):</strong><br>
+Li⁺ = <strong>crimson</strong> | Na⁺ = <strong>yellow</strong> | K⁺ = <strong>lilac</strong> | Ca²⁺ = <strong>orange-red</strong> | Cu²⁺ = <strong>green</strong><br><br>
+<strong>NaOH precipitation test (add a few drops of sodium hydroxide solution):</strong><br>
+Ca²⁺ → <strong>white</strong> precipitate | Mg²⁺ → <strong>white</strong> precipitate<br>
+Al³⁺ → <strong>white</strong> precipitate that <strong>dissolves in excess NaOH</strong> (this is how you distinguish Al³⁺ from Ca²⁺/Mg²⁺)<br>
+Cu²⁺ → <strong>blue</strong> precipitate | Fe²⁺ → <strong>green</strong> precipitate | Fe³⁺ → <strong>brown</strong> precipitate
+</div>
+<div class="warn">⚠️ <strong>Examiner warning:</strong> State ONE colour for the precipitate. "Green/blue" is NOT accepted — write either green or blue. Also: "Fe²⁺ = green" and "Fe³⁺ = brown" — don't mix these up. If asked to distinguish between Ca²⁺, Mg²⁺, and Al³⁺ (all white precipitates), the key is that <strong>Al³⁺ dissolves in excess NaOH</strong>.</div>
+
+<h3>📋 Tests for Negative Ions (Anions) <span class="tag tag-sep">Separate (8462) — Spec 4.8.2</span></h3>
+<div class="info">
+<strong>Carbonates (CO₃²⁻):</strong> Add dilute acid → effervesces / fizzes. Gas produced turns limewater milky/cloudy (CO₂).<br>
+<strong>Sulfates (SO₄²⁻):</strong> Add dilute HCl, then barium chloride (BaCl₂) solution → <strong>white precipitate</strong> of BaSO₄.<br>
+<strong>Halides (Cl⁻ / Br⁻ / I⁻):</strong> Add dilute nitric acid (HNO₃), then silver nitrate (AgNO₃) solution:<br>
+Cl⁻ → <strong>white</strong> precipitate (AgCl) | Br⁻ → <strong>cream</strong> precipitate (AgBr) | I⁻ → <strong>yellow</strong> precipitate (AgI)
+</div>
+
+<p class="qn"><span class="mk">(3 marks)</span>(a) An unknown compound gives an orange-red flame colour, a white precipitate with NaOH solution, and a white precipitate when dilute HCl then BaCl₂ solution is added. Identify the compound. <span class="tag tag-sep">Separate</span></p>
+<textarea class="abox" id="q8a" placeholder="Identify each ion then name the compound..."></textarea>
+<button class="rev-btn" onclick="tog('ms8a')">Show Mark Scheme</button>
+<div class="ms" id="ms8a"><strong>✅</strong> Orange-red flame = calcium ion (Ca²⁺) ✓<br>White precipitate with BaCl₂ + dilute HCl = sulfate ion (SO₄²⁻) ✓<br>The compound is <strong>calcium sulfate (CaSO₄)</strong> ✓</div>
+
+<h3>📊 Flame Emission Spectroscopy <span class="tag tag-sep">Separate (8462) only — Spec 4.8.3</span></h3>
+<div class="info">
+An <strong>instrumental method</strong>. A sample is vapourised in a flame and the light emitted is analysed by a spectrometer. Each element produces a characteristic <strong>line spectrum</strong> at specific wavelengths. The identity of the element is determined by matching its line spectrum to known reference spectra. The concentration can be measured by comparing the intensity of the emission lines.<br><br>
+<strong>Advantages over flame tests:</strong> more sensitive (detects very small quantities), more accurate identification (not reliant on human colour judgement), can detect and identify <strong>multiple elements simultaneously</strong>, and can measure the <strong>concentration</strong> of each element (flame tests cannot).
+</div>
+
+<p class="qn"><span class="mk">(2 marks)</span>(b) Give two advantages of flame emission spectroscopy over a standard flame test for identifying metal ions. <span class="tag tag-sep">Separate</span></p>
+<textarea class="abox" id="q8b" placeholder="Two advantages..."></textarea>
+<button class="rev-btn" onclick="tog('ms8b')">Show Mark Scheme</button>
+<div class="ms" id="ms8b"><strong>✅ Any two from:</strong> Can measure the concentration of the metal ion (not just identify it) ✓ | More sensitive / can detect smaller quantities of an element ✓ | Can distinguish between similar colours more accurately / results are objective (not reliant on human judgement) ✓ | Can detect and identify multiple elements in a single sample simultaneously ✓</div>
+</div>
+</div>
+
+<!-- T9: 6-MARK QUESTIONS -->
+<div class="section" id="t9">
+<div class="wk-hdr" style="background:linear-gradient(135deg,#0d1b2a,#7b2ff7)"><h2>📝 6-Mark Extended Response Practice</h2><p>Both papers | <span class="tag tag-both">Both</span> | The questions that separate grade 6 from grade 8</p></div>
+<div class="wk-body">
+<div class="grade-tip"><strong>🎯 How AQA marks 6-mark questions (levels of response):</strong><br>
+<strong>Level 1 (1–2 marks):</strong> Simple, isolated statements. Limited detail. May be inaccurate.<br>
+<strong>Level 2 (3–4 marks):</strong> Some relevant points with explanation. Mostly correct science but may lack detail or logical order.<br>
+<strong>Level 3 (5–6 marks):</strong> Detailed and logically structured. Uses correct scientific terminology throughout. Clear cause-and-effect reasoning. Covers the full scope of the question.<br><br>
+Write in short paragraphs (not bullet points). Use AQA's precise terminology. Structure: describe the science → explain the link → apply to the question context.</div>
+
+<div class="examiner"><strong>🔴 Examiner Report Insight (2022–2023):</strong> "Across both tiers, students struggled to write full, structured answers in longer questions. Many <strong>listed properties without linking them to structure or bonding</strong>. In level-marked questions, responses often <strong>missed reasoning chains or jumped between unrelated points</strong>." Also: "'Evaluate' means weigh up evidence, consider both sides, and <strong>reach a clear judgement</strong> — simply listing information from a table does not access the highest marks."</div>
+
+<p class="qn"><span class="mk">(6 marks)</span>(a) Copper can be obtained from copper-rich ores by smelting (heating with carbon). However, supplies of copper-rich ores are limited. Evaluate the use of <strong>phytomining</strong> and <strong>bioleaching</strong> as methods of extracting copper from low-grade ores. <span class="tag tag-both">Both — Spec 4.4.1.4</span></p>
+<textarea class="abox" id="q9a" style="min-height:150px" placeholder="Describe both methods, then evaluate: give advantages AND disadvantages AND a concluding judgement..."></textarea>
+<button class="rev-btn" onclick="tog('ms9a')">Show Mark Scheme</button>
+<div class="ms" id="ms9a"><strong>✅ Level 3 (5–6) indicative content:</strong><br><br>
+<strong>Phytomining:</strong> Plants are grown on soil containing low-grade copper ore. Plants absorb copper compounds through their roots and accumulate them. Plants are harvested, dried and burned. Copper is extracted from the ash by displacement (using scrap iron) or electrolysis.<br><br>
+<strong>Bioleaching:</strong> Bacteria are used to produce a leachate solution containing dissolved copper compounds from low-grade ore. Copper is then extracted from the solution by displacement with scrap iron or by electrolysis.<br><br>
+<strong>Advantages:</strong> Both methods allow copper to be extracted from low-grade ores that are too uneconomic for traditional mining. They cause less environmental damage than open-cast mining (less habitat destruction, less waste rock, less toxic dust). They use less energy than smelting.<br><br>
+<strong>Disadvantages:</strong> Both processes are very slow (phytomining takes months/years to grow crops; bioleaching is slow). Less copper is produced per batch than from smelting. The copper produced may need further purification.<br><br>
+<strong>Judgement:</strong> As high-grade ores run out, these methods will become increasingly important despite their slower speed, as they allow otherwise unusable ore to be exploited with less environmental damage.<br><br>
+<span style="color:#c62828">⚠️ "Evaluate" MUST include: pros + cons + a concluding judgement. Just describing the methods without evaluating = Level 1 at best.</span></div>
+
+<p class="qn"><span class="mk">(6 marks)</span>(b) The industrial conditions for the Haber process are: temperature of 450°C, pressure of 200 atmospheres, and an iron catalyst. The equation is: N₂(g) + 3H₂(g) ⇌ 2NH₃(g) &nbsp; [forward reaction is exothermic]<br>Explain why these conditions are used. Your answer should discuss both rate of reaction and position of equilibrium. <span class="tag tag-both">Both HT</span></p>
+<textarea class="abox" id="q9b" style="min-height:170px" placeholder="For EACH condition (temp, pressure, catalyst), discuss BOTH rate and equilibrium/yield. This is the key to Level 3."></textarea>
+<button class="rev-btn" onclick="tog('ms9b')">Show Mark Scheme</button>
+<div class="ms" id="ms9b"><strong>✅ Level 3 (5–6) indicative content:</strong><br><br>
+<strong>Temperature (450°C):</strong> A lower temperature would shift the position of equilibrium to the right (in the exothermic/forward direction), increasing the yield of ammonia. However, a lower temperature would decrease the rate of reaction because fewer particles would have energy equal to or greater than the activation energy. 450°C is a <strong>compromise</strong> — it gives a fast enough rate while still producing a reasonable yield.<br><br>
+<strong>Pressure (200 atm):</strong> There are 4 moles of gas on the left (1 N₂ + 3 H₂) and 2 moles on the right (2 NH₃). A higher pressure shifts the position of equilibrium to the right (towards fewer moles of gas), increasing the yield. Higher pressure also increases the rate because particles are closer together and collide more frequently. However, very high pressures are expensive (stronger equipment, more energy) and create safety risks. 200 atm is a <strong>compromise</strong> between yield, cost, and safety.<br><br>
+<strong>Iron catalyst:</strong> The catalyst increases the rate of both the forward and reverse reactions equally by providing an alternative reaction pathway with a lower activation energy. It does <strong>NOT</strong> change the position of equilibrium or the yield — it only allows equilibrium to be reached faster, making the process more economically viable.<br><br>
+<strong>Unreacted N₂ and H₂ are recycled</strong> back through the reactor to maximise the overall conversion.<br><br>
+<span style="color:#c62828">⚠️ Examiner (2022): "Students who related conditions to rate OR yield, but not both, were usually confined to Level 1." You MUST discuss both for temperature and pressure. Also: stating the catalyst "doesn't affect yield" is essential for full marks.</span></div>
+
+<p class="qn"><span class="mk">(6 marks)</span>(c) A student investigates the rate of reaction between hydrochloric acid and magnesium ribbon at different temperatures. Describe a method the student could use to investigate how temperature affects the rate, and explain the results using collision theory. <span class="tag tag-both">Both</span></p>
+<textarea class="abox" id="q9c" style="min-height:160px" placeholder="Method (variables, measurements, equipment) + collision theory explanation (3 points)..."></textarea>
+<button class="rev-btn" onclick="tog('ms9c')">Show Mark Scheme</button>
+<div class="ms" id="ms9c"><strong>✅ Level 3 (5–6) indicative content:</strong><br><br>
+<strong>Method:</strong> Use a water bath to heat the acid to a range of temperatures (e.g. 20, 30, 40, 50, 60°C). Measure the temperature with a thermometer. Use the same volume and concentration of HCl in each experiment (control variables). Use the same length and mass of Mg ribbon each time. Collect the hydrogen gas using a gas syringe. Record the volume of gas at regular time intervals, OR time how long for the Mg ribbon to completely dissolve. Independent variable: temperature. Dependent variable: volume of gas produced (or time taken). Control variables: concentration and volume of HCl, length/mass of Mg ribbon.<br><br>
+<strong>Collision theory explanation:</strong><br>
+At higher temperatures, particles have more kinetic energy and move faster ✓. This means collisions between the H⁺ ions and the magnesium are more frequent ✓. Crucially, a greater proportion of the collisions have energy equal to or greater than the <strong>activation energy</strong>, so more collisions are <strong>successful</strong> — the rate of reaction increases ✓.<br><br>
+<span style="color:#c62828">⚠️ AQA specifically requires the term "activation energy" for full marks in collision theory explanations. Just saying "more energy" or "react faster" is not sufficient for the third mark.</span></div>
+</div>
+</div>
+
+</main>
+<script>
+function show(id,btn){
+document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+if(btn)btn.classList.add('active');
+else document.querySelectorAll('nav button').forEach(b=>{
+const oc=b.getAttribute('onclick');
+if(oc&&oc.includes("'"+id+"'"))b.classList.add('active');
+});
+window.scrollTo({top:0,behavior:'smooth'});
+}
+function tog(id){
+const el=document.getElementById(id);
+el.classList.toggle('show');
+const btn=el.previousElementSibling;
+btn.textContent=el.classList.contains('show')?'Hide Mark Scheme':'Show Mark Scheme';
+}
+const done={};
+function mcq(el,g,ok){
+if(done[g])return;done[g]=true;
+el.classList.add(ok?'ok':'no');
+if(!ok)el.parentElement.querySelectorAll('.mcq-opt').forEach(o=>{
+if(o.getAttribute('onclick')&&o.getAttribute('onclick').includes(',true)'))o.classList.add('ok');
+});
+}
+function checkT(tid){
+const tbl=document.getElementById(tid);
+const ins=tbl.querySelectorAll('input');
+let c=0,f=0;
+ins.forEach(i=>{
+const a=i.dataset.ans.toLowerCase().replace(/\s+/g,'');
+const v=i.value.trim().toLowerCase().replace(/\s+/g,'');
+i.classList.remove('ok','no');
+if(!v)return;f++;
+if(v===a){i.classList.add('ok');c++;}else i.classList.add('no');
+});
+const sc=document.getElementById(tid+'Sc');
+if(sc&&f>0){sc.textContent=c+'/'+f+' correct';sc.style.color=c===f?'#2e7d32':'#c62828';}
+}
+</script>
+</body>
+</html>
